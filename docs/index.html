@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>easystat — Automated Statistical Analysis for Python</title>
+  <meta name="description"
+        content="easystat: one function call delivers the statistical result, a plain-language narrative, and publication-ready tables." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────────────────── -->
+<nav>
+  <a class="brand" href="index.html">easy<span>stat</span></a>
+  <ul>
+    <li><a href="index.html"     class="active">Home</a></li>
+    <li><a href="reference.html">Reference</a></li>
+    <li><a href="examples.html" >Examples</a></li>
+    <li><a href="datasets.html" >Datasets</a></li>
+  </ul>
+  <div class="badge">
+    <a href="https://pypi.org/project/easystat/" target="_blank">PyPI v1.0.0</a>
+    <a href="https://github.com/maheshdivakaran/easystat" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<!-- ── Hero ───────────────────────────────────────────────────────────── -->
+<header class="hero">
+  <h1>easy<span>stat</span></h1>
+  <p class="tagline">
+    Automated Statistical Analysis &amp; Narrative Reporting for Python.<br>
+    One function call — result, narrative, and publication-ready table.
+  </p>
+  <div class="hero-badges">
+    <img src="https://img.shields.io/pypi/v/easystat.svg?color=1558d6&label=PyPI" alt="PyPI" />
+    <img src="https://img.shields.io/pypi/pyversions/easystat.svg?color=1558d6" alt="Python" />
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT" />
+  </div>
+  <div class="hero-cta">
+    <a href="#install" class="btn btn-primary">Get Started</a>
+    <a href="reference.html"  class="btn btn-outline">Function Reference</a>
+    <a href="examples.html"   class="btn btn-outline">See Examples</a>
+  </div>
+</header>
+
+<!-- ── Feature cards ──────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Everything in one call</h2>
+    <p class="section-subtitle">
+      easystat is a Python port of the <a href="https://easystat.hidata.co.in/" target="_blank">EasyStat R package</a>
+      by Mahesh Divakaran, designed to make statistical reporting effortless.
+    </p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Statistical Results</h3>
+        <p>Full output including test statistics, p-values (0–1 range, 4 dp), effect sizes, and confidence intervals.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💬</span>
+        <h3>Plain-Language Narrative</h3>
+        <p>Auto-generated interpretation in APA-style prose — ready to paste directly into your report or paper.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📋</span>
+        <h3>Publication-Ready Tables</h3>
+        <p>Beautifully formatted tables rendered in the terminal via Rich or as styled HTML in Jupyter notebooks.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📝</span>
+        <h3>Word Export</h3>
+        <p>Any result exports to a styled <code>.docx</code> file with <code>result.export_to_word()</code>.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📈</span>
+        <h3>Visualisation</h3>
+        <p>10 publication-ready plot functions with a consistent EasyStat theme and smart auto-dispatch.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🗂</span>
+        <h3>Built-in Datasets</h3>
+        <p>8 ready-to-use sample datasets — iris, mtcars, titanic, diabetes, and more — for instant experimentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Installation ───────────────────────────────────────────────────── -->
+<section class="section section-alt" id="install">
+  <div class="container">
+    <h2 class="section-title">Installation</h2>
+    <p class="section-subtitle">Install from PyPI with a single command.</p>
+    <div class="install-bar">
+      <span class="prompt">$</span>
+      <span class="cmd">pip install easystat</span>
+    </div>
+    <p style="margin-top:1rem;color:var(--muted);font-size:.9rem;">
+      Requires Python &ge; 3.9.
+      Dependencies (pandas, numpy, scipy, statsmodels, matplotlib, seaborn, rich, tabulate, python-docx)
+      are installed automatically.
+    </p>
+  </div>
+</section>
+
+<!-- ── Quick start demo ───────────────────────────────────────────────── -->
+<section class="section" id="quickstart">
+  <div class="container">
+    <h2 class="section-title">Quick Start</h2>
+    <p class="section-subtitle">Import, load a dataset, and run your first analysis in three lines.</p>
+
+    <div class="code-demo">
+      <!-- Input -->
+      <div class="code-panel">
+        <div class="code-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span style="margin-left:.4rem;">Python</span>
+        </div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_iris, easy_ttest
+
+df = load_iris()
+
+<span class="hljs-comment"># Independent t-test with effect size</span>
+result = easy_ttest(
+    df,
+    x=<span class="hljs-string">"sepal_length"</span>,
+    group=<span class="hljs-string">"species"</span>
+)
+result.show()
+
+<span class="hljs-comment"># Export to Word</span>
+result.export_to_word(<span class="hljs-string">"analysis.docx"</span>)</code></pre>
+      </div>
+
+      <!-- Output -->
+      <div class="output-panel">
+        <div class="code-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span style="margin-left:.4rem;">Output</span>
+        </div>
+        <pre><span class="out-rule">──── Independent Samples t-Test (Welch's) ────</span>
+<span class="out-muted">  Variable: sepal_length | Groups: setosa vs versicolor</span>
+
+<span class="out-label">  Statistic            </span><span class="out-label">Value    </span>
+  ────────────────────────────────────────
+  Group 1              setosa
+  Group 2              versicolor
+  n (Group 1)          50
+  n (Group 2)          50
+  Mean (setosa)        5.0060
+  SD (setosa)          0.3525
+  Mean (versicolor)    5.9360
+  SD (versicolor)      0.5162
+  Mean Difference      -0.9300
+  95% CI Lower         -1.1060
+  95% CI Upper         -0.7540
+  t-statistic          <span class="out-val">-10.5210</span>
+  df (Welch)           86.54
+  p-value              <span class="out-sig">&lt; 0.0001</span>
+  Significance         <span class="out-sig">***</span>
+  Cohen's d            <span class="out-val">-2.1009</span>
+  Effect Size          <span class="out-val">large</span>
+
+<span class="out-narr">  An independent samples t-test compared
+  'sepal_length' ... The difference was
+  statistically significant (t(86.54) =
+  -10.5210, p &lt; 0.0001). Effect: large
+  (Cohen's d = -2.1009).</span>
+<span class="out-rule">──────────────────────────────────────────────</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ANOVA example ──────────────────────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">One-Way ANOVA with Post-Hoc</h2>
+    <p class="section-subtitle">Automatic Tukey HSD when k &gt; 2 groups.</p>
+
+    <div class="code-demo">
+      <div class="code-panel">
+        <div class="code-header">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+          <span style="margin-left:.4rem;">Python</span>
+        </div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_clinical_trial, easy_anova
+
+df = load_clinical_trial()
+
+easy_anova(
+    df,
+    dep_var=<span class="hljs-string">"reduction"</span>,
+    factor=<span class="hljs-string">"treatment"</span>,
+    post_hoc=<span class="hljs-built_in">True</span>
+).show()</code></pre>
+      </div>
+
+      <div class="output-panel">
+        <div class="code-header">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+          <span style="margin-left:.4rem;">Output (excerpt)</span>
+        </div>
+        <pre><span class="out-rule">──────────── One-Way ANOVA ────────────</span>
+<span class="out-muted">  Dependent: reduction | Factor: treatment</span>
+
+  F-statistic     <span class="out-val">98.42</span>
+  p-value         <span class="out-sig">&lt; 0.0001  ***</span>
+  Eta-Squared     <span class="out-val">0.626  large</span>
+
+<span class="out-label">  Tukey HSD Post-Hoc</span>
+  Group 1    Group 2      p-adj     Sig
+  ─────────────────────────────────────
+  placebo    low_dose    &lt; 0.0001   <span class="out-sig">***</span>
+  placebo    high_dose   &lt; 0.0001   <span class="out-sig">***</span>
+  low_dose   high_dose   &lt; 0.0001   <span class="out-sig">***</span>
+
+<span class="out-narr">  A statistically significant main effect
+  was found (F(2,117) = 98.42, p &lt; 0.0001).
+  The effect size was large (Eta-Sq = 0.626).
+  All pairwise contrasts were significant.</span>
+<span class="out-rule">───────────────────────────────────────</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Output modes ───────────────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Three Output Modes</h2>
+    <p class="section-subtitle">Every result adapts to your environment automatically.</p>
+
+    <div class="feature-grid" style="grid-template-columns: repeat(3,1fr);">
+      <div class="feature-card">
+        <span class="feature-icon">🖥</span>
+        <h3>Terminal (Rich)</h3>
+        <p>Call <code>result.show()</code> for colour-coded Rich tables with bold headers and italic narrative.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📓</span>
+        <h3>Jupyter (HTML)</h3>
+        <p>Return <code>result</code> in a cell — it auto-renders as a styled HTML table with blue headers.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📄</span>
+        <h3>Word Document</h3>
+        <p>Call <code>result.export_to_word("file.docx")</code> to export a fully formatted Word report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Function overview ──────────────────────────────────────────────── -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Function Overview</h2>
+    <p class="section-subtitle">
+      <a href="reference.html">See the full reference</a> for parameters and return values.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Function</th><th>Category</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>easy_describe()</td><td>Descriptive</td><td>21-statistic summary with Shapiro-Wilk normality test</td></tr>
+          <tr><td>easy_group_summary()</td><td>Descriptive</td><td>Stratified mean, SD, SE, IQR by group</td></tr>
+          <tr><td>easy_ttest()</td><td>Inferential</td><td>Independent / paired / one-sample t-test + Cohen's d</td></tr>
+          <tr><td>easy_ztest()</td><td>Inferential</td><td>One / two-sample z-test + Cohen's d</td></tr>
+          <tr><td>easy_ftest()</td><td>Inferential</td><td>Levene + Bartlett variance-equality tests</td></tr>
+          <tr><td>easy_anova()</td><td>Inferential</td><td>One-way ANOVA + eta-squared + Tukey HSD</td></tr>
+          <tr><td>easy_chisq()</td><td>Inferential</td><td>Chi-square independence test + Cramer's V</td></tr>
+          <tr><td>easy_wilcox()</td><td>Inferential</td><td>Mann-Whitney U / Wilcoxon signed-rank + rank-biserial r</td></tr>
+          <tr><td>easy_kruskal()</td><td>Inferential</td><td>Kruskal-Wallis + Bonferroni pairwise follow-up</td></tr>
+          <tr><td>easy_regression()</td><td>Regression</td><td>OLS: R², ANOVA table, coefficients, standardised betas</td></tr>
+          <tr><td>easy_logistic_regression()</td><td>Regression</td><td>Binary logistic: OR table, McFadden R², classification table</td></tr>
+          <tr><td>easy_correlation()</td><td>Correlation</td><td>Pearson / Spearman / Kendall with p-matrix and Fisher-z CIs</td></tr>
+          <tr><td>easy_histogram()</td><td>Visualisation</td><td>Histogram + optional KDE overlay</td></tr>
+          <tr><td>easy_boxplot()</td><td>Visualisation</td><td>Box-and-whisker with optional jitter</td></tr>
+          <tr><td>easy_scatter()</td><td>Visualisation</td><td>Scatter plot with optional OLS regression line</td></tr>
+          <tr><td>easy_barplot()</td><td>Visualisation</td><td>Group means with SE / SD / 95% CI error bars</td></tr>
+          <tr><td>easy_qqplot()</td><td>Visualisation</td><td>Normal Q-Q probability plot</td></tr>
+          <tr><td>easy_density()</td><td>Visualisation</td><td>Kernel density plot, multi-variable overlay</td></tr>
+          <tr><td>easy_correlation_heatmap()</td><td>Visualisation</td><td>Annotated correlation matrix heatmap</td></tr>
+          <tr><td>easy_regression_diagnostics()</td><td>Visualisation</td><td>4-panel residual diagnostic plot</td></tr>
+          <tr><td>easy_odds_ratio_plot()</td><td>Visualisation</td><td>Forest plot of logistic regression odds ratios</td></tr>
+          <tr><td>easy_autoplot()</td><td>Visualisation</td><td>Smart dispatch to the best plot type</td></tr>
+          <tr><td>export_to_word()</td><td>Export</td><td>Write any EasyStatResult to a .docx Word file</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="reference.html">Reference</a>
+    <a href="examples.html">Examples</a>
+    <a href="datasets.html">Datasets</a>
+    <a href="https://pypi.org/project/easystat/" target="_blank">PyPI</a>
+    <a href="https://github.com/maheshdivakaran/easystat" target="_blank">GitHub</a>
+    <a href="https://easystat.hidata.co.in/" target="_blank">R Package</a>
+  </div>
+  <p>
+    &copy; 2026 <strong>Mahesh Divakaran</strong> &mdash;
+    MIT License &mdash;
+    <a href="mailto:imaheshdivakaran@gmail.com">imaheshdivakaran@gmail.com</a>
+  </p>
+</footer>
+
+</body>
+</html>

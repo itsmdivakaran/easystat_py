@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "easystat"
+version = "1.0.0"
+description = "Automated Statistical Analysis & Narrative Reporting — Python port of EasyStat"
+authors = [
+    {name = "Mahesh Divakaran", email = "imaheshdivakaran@gmail.com"},
+]
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["statistics", "analysis", "reporting", "narrative", "anova", "regression"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.21",
+    "scipy>=1.9",
+    "statsmodels>=0.14",
+    "matplotlib>=3.5",
+    "seaborn>=0.12",
+    "rich>=13.0",
+    "tabulate>=0.9",
+    "python-docx>=0.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ipython"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["easystat*"]

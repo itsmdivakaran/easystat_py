@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Function Reference — easystat</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #fff;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .page-hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: .5rem; }
+    .page-hero p  { opacity: .85; font-size: 1rem; }
+    .ref-layout   { display: grid; grid-template-columns: 220px 1fr; gap: 2rem;
+                    max-width: 1060px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .ref-sidebar  { position: sticky; top: 80px; align-self: start; }
+    .ref-sidebar h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
+                      color: var(--muted); margin: 1.2rem 0 .4rem; }
+    .ref-sidebar a  { display: block; padding: .25rem .5rem; border-radius: 4px;
+                      color: var(--text); text-decoration: none; font-size: .87rem; }
+    .ref-sidebar a:hover { background: var(--blue-light); color: var(--blue); }
+    @media (max-width: 700px) {
+      .ref-layout { grid-template-columns: 1fr; }
+      .ref-sidebar { display: none; }
+    }
+    .returns-box { background: var(--bg-alt); border: 1px solid var(--border);
+                   border-radius: var(--radius); padding: .8rem 1rem;
+                   font-size: .85rem; margin-top: .8rem; }
+    .returns-box strong { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">easy<span>stat</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="reference.html" class="active">Reference</a></li>
+    <li><a href="examples.html">Examples</a></li>
+    <li><a href="datasets.html">Datasets</a></li>
+  </ul>
+  <div class="badge">
+    <a href="https://pypi.org/project/easystat/" target="_blank">PyPI v1.0.0</a>
+    <a href="https://github.com/maheshdivakaran/easystat" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Function Reference</h1>
+  <p>Complete parameter documentation for every easystat function.</p>
+</div>
+
+<div class="ref-layout">
+
+  <!-- Sidebar TOC -->
+  <aside class="ref-sidebar">
+    <h4>Descriptive</h4>
+    <a href="#easy_describe">easy_describe</a>
+    <a href="#easy_group_summary">easy_group_summary</a>
+    <h4>Inferential</h4>
+    <a href="#easy_ttest">easy_ttest</a>
+    <a href="#easy_ztest">easy_ztest</a>
+    <a href="#easy_ftest">easy_ftest</a>
+    <a href="#easy_anova">easy_anova</a>
+    <a href="#easy_chisq">easy_chisq</a>
+    <a href="#easy_wilcox">easy_wilcox</a>
+    <a href="#easy_kruskal">easy_kruskal</a>
+    <h4>Regression</h4>
+    <a href="#easy_regression">easy_regression</a>
+    <a href="#easy_logistic_regression">easy_logistic_regression</a>
+    <h4>Correlation</h4>
+    <a href="#easy_correlation">easy_correlation</a>
+    <h4>Visualisation</h4>
+    <a href="#easy_histogram">easy_histogram</a>
+    <a href="#easy_boxplot">easy_boxplot</a>
+    <a href="#easy_scatter">easy_scatter</a>
+    <a href="#easy_barplot">easy_barplot</a>
+    <a href="#easy_qqplot">easy_qqplot</a>
+    <a href="#easy_density">easy_density</a>
+    <a href="#easy_correlation_heatmap">easy_correlation_heatmap</a>
+    <a href="#easy_regression_diagnostics">easy_regression_diagnostics</a>
+    <a href="#easy_odds_ratio_plot">easy_odds_ratio_plot</a>
+    <a href="#easy_autoplot">easy_autoplot</a>
+    <a href="#theme_easystat">theme_easystat</a>
+    <h4>Export</h4>
+    <a href="#export_to_word">export_to_word</a>
+    <h4>Datasets</h4>
+    <a href="datasets.html">Dataset loaders &rarr;</a>
+  </aside>
+
+  <!-- Main content -->
+  <main>
+
+    <!-- ── Descriptive ──────────────────────────────────────────────── -->
+    <div class="fn-group" id="descriptive">
+      <div class="fn-group-title">Descriptive Statistics</div>
+
+      <div class="fn-card" id="easy_describe">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_describe(data, vars=None, digits=4)</span>
+          <span class="fn-short">21-statistic summary for numeric variables</span>
+        </div>
+        <div class="fn-body open">
+          <p>Computes a comprehensive 21-statistic descriptive summary for one or more numeric variables,
+          including mean, SD, SE, 95% CI, median, IQR, skewness, kurtosis, CV, Shapiro-Wilk normality test,
+          and IQR-based outlier count.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input pandas DataFrame.</td></tr>
+            <tr><td>vars</td><td>list[str] | None</td><td>Column names to summarise. Defaults to all numeric columns.</td></tr>
+            <tr><td>digits</td><td>int</td><td>Decimal places for display (default 4).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with a (21 stats × n vars) table and narrative.</div>
+          <div class="code-panel" style="margin-top:.9rem;">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span style="margin-left:.4rem;">Example</span></div>
+            <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_iris, easy_describe
+df = load_iris()
+easy_describe(df, vars=[<span class="hljs-string">"sepal_length"</span>, <span class="hljs-string">"petal_width"</span>]).show()</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_group_summary">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_group_summary(data, var, group, digits=4)</span>
+          <span class="fn-short">Stratified descriptives by grouping factor</span>
+        </div>
+        <div class="fn-body">
+          <p>Returns n, mean, SD, SE, median, IQR, min, and max for a numeric variable stratified by a categorical grouping column.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input pandas DataFrame.</td></tr>
+            <tr><td>var</td><td>str</td><td>Numeric outcome variable column name.</td></tr>
+            <tr><td>group</td><td>str</td><td>Categorical grouping column name.</td></tr>
+            <tr><td>digits</td><td>int</td><td>Decimal places (default 4).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with a (k groups × 8 statistics) table.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Inferential ──────────────────────────────────────────────── -->
+    <div class="fn-group" id="inferential">
+      <div class="fn-group-title">Inferential Tests</div>
+
+      <div class="fn-card" id="easy_ttest">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_ttest(data, x, group=None, mu=0.0, alternative="two-sided", paired=False, conf_level=0.95, digits=4)</span>
+          <span class="fn-short">t-test — independent / paired / one-sample</span>
+        </div>
+        <div class="fn-body open">
+          <p>Performs a t-test and returns the test statistic, degrees of freedom, p-value, mean difference,
+          confidence interval, and Cohen's d effect size.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>x</td><td>str | list[str]</td><td>Numeric column. For paired test pass <code>["col1","col2"]</code>.</td></tr>
+            <tr><td>group</td><td>str | None</td><td>Grouping column with exactly 2 levels (independent test).</td></tr>
+            <tr><td>mu</td><td>float</td><td>Null hypothesis mean for one-sample test (default 0).</td></tr>
+            <tr><td>alternative</td><td>str</td><td><code>"two-sided"</code> | <code>"less"</code> | <code>"greater"</code></td></tr>
+            <tr><td>paired</td><td>bool</td><td>If True, perform paired signed-rank test with <code>x=[col1,col2]</code>.</td></tr>
+            <tr><td>conf_level</td><td>float</td><td>Confidence level for CI (default 0.95).</td></tr>
+            <tr><td>digits</td><td>int</td><td>Decimal places (default 4).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code>. <code>result.raw</code> is the <code>scipy.stats.TtestResult</code> object.</div>
+          <div class="code-panel" style="margin-top:.9rem;">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span style="margin-left:.4rem;">Examples</span></div>
+            <pre><code><span class="hljs-comment"># Independent (Welch's)</span>
+easy_ttest(df, x=<span class="hljs-string">"score"</span>, group=<span class="hljs-string">"treatment"</span>)
+
+<span class="hljs-comment"># Paired</span>
+easy_ttest(df, x=[<span class="hljs-string">"bp_before"</span>, <span class="hljs-string">"bp_after"</span>], paired=<span class="hljs-built_in">True</span>)
+
+<span class="hljs-comment"># One-sample vs mu=5</span>
+easy_ttest(df, x=<span class="hljs-string">"sepal_length"</span>, mu=<span class="hljs-number">5.0</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_ztest">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_ztest(data, x, group=None, mu=0.0, sigma=None, alternative="two-sided", conf_level=0.95, digits=4)</span>
+          <span class="fn-short">z-test — one / two-sample</span>
+        </div>
+        <div class="fn-body">
+          <p>Large-sample z-test. Uses the sample SD when <code>sigma</code> is not provided.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>x</td><td>str</td><td>Numeric variable.</td></tr>
+            <tr><td>group</td><td>str | None</td><td>Grouping column (2 levels) for two-sample test.</td></tr>
+            <tr><td>mu</td><td>float</td><td>Null hypothesis mean (one-sample, default 0).</td></tr>
+            <tr><td>sigma</td><td>float | None</td><td>Known population SD. Uses sample SD if None.</td></tr>
+            <tr><td>alternative</td><td>str</td><td><code>"two-sided"</code> | <code>"less"</code> | <code>"greater"</code></td></tr>
+            <tr><td>conf_level</td><td>float</td><td>Confidence level (default 0.95).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with z, p, CI, and Cohen's d.</div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_ftest">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_ftest(data, x, group, digits=4)</span>
+          <span class="fn-short">Variance equality — Levene + Bartlett</span>
+        </div>
+        <div class="fn-body">
+          <p>Tests the assumption of homogeneity of variance across groups using both Levene's test (robust to non-normality)
+          and Bartlett's test. Includes group variance summaries.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>x</td><td>str</td><td>Numeric variable.</td></tr>
+            <tr><td>group</td><td>str</td><td>Grouping column (2+ levels).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with Levene W, Bartlett chi-sq, and equal-variance verdict.</div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_anova">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_anova(data, dep_var, factor, post_hoc=True, conf_level=0.95, digits=4)</span>
+          <span class="fn-short">One-way ANOVA + eta-squared + Tukey HSD</span>
+        </div>
+        <div class="fn-body open">
+          <p>One-way ANOVA using Type I SS via statsmodels OLS. Computes eta-squared effect size.
+          When <code>post_hoc=True</code> and k &gt; 2, includes Tukey HSD pairwise comparison table.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>dep_var</td><td>str</td><td>Numeric dependent variable.</td></tr>
+            <tr><td>factor</td><td>str</td><td>Categorical factor column.</td></tr>
+            <tr><td>post_hoc</td><td>bool</td><td>Include Tukey HSD table (default True).</td></tr>
+            <tr><td>conf_level</td><td>float</td><td>Confidence level for post-hoc CIs (default 0.95).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with ANOVA table, group means, and optional Tukey table. <code>result.raw</code> is the fitted <code>statsmodels.OLS</code> model.</div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_chisq">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_chisq(data, x, y, digits=4)</span>
+          <span class="fn-short">Chi-square test of independence + Cramer's V</span>
+        </div>
+        <div class="fn-body">
+          <p>Tests independence between two categorical variables using Pearson's chi-square.
+          Reports Cramer's V effect size and flags cells with expected count &lt; 5.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>x</td><td>str</td><td>First categorical column.</td></tr>
+            <tr><td>y</td><td>str</td><td>Second categorical column.</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with chi-sq, df, p, Cramer's V, and observed frequency table.</div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_wilcox">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_wilcox(data, x, group=None, mu=0.0, paired=False, alternative="two-sided", digits=4)</span>
+          <span class="fn-short">Mann-Whitney U / Wilcoxon signed-rank</span>
+        </div>
+        <div class="fn-body">
+          <p>Non-parametric rank tests. Selects the appropriate test based on arguments:
+          Mann-Whitney U (two independent samples), Wilcoxon signed-rank (one-sample or paired).</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>x</td><td>str | list[str]</td><td>Numeric column or <code>["col1","col2"]</code> for paired.</td></tr>
+            <tr><td>group</td><td>str | None</td><td>Grouping column (2 levels) for Mann-Whitney.</td></tr>
+            <tr><td>mu</td><td>float</td><td>Null median for one-sample test (default 0).</td></tr>
+            <tr><td>paired</td><td>bool</td><td>Paired signed-rank test.</td></tr>
+            <tr><td>alternative</td><td>str</td><td><code>"two-sided"</code> | <code>"less"</code> | <code>"greater"</code></td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code>. Mann-Whitney includes rank-biserial r effect size.</div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_kruskal">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_kruskal(data, dep_var, factor, digits=4)</span>
+          <span class="fn-short">Kruskal-Wallis + Bonferroni pairwise follow-up</span>
+        </div>
+        <div class="fn-body">
+          <p>Non-parametric one-way analysis. Includes pairwise Mann-Whitney comparisons with
+          Bonferroni correction, group medians, and approximate eta-squared effect size.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>dep_var</td><td>str</td><td>Numeric dependent variable.</td></tr>
+            <tr><td>factor</td><td>str</td><td>Categorical grouping column.</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code> with H statistic, group medians, and pairwise table.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Regression ───────────────────────────────────────────────── -->
+    <div class="fn-group" id="regression">
+      <div class="fn-group-title">Regression</div>
+
+      <div class="fn-card" id="easy_regression">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_regression(data, dep_var, predictors, conf_level=0.95, digits=4)</span>
+          <span class="fn-short">Multiple linear regression (OLS)</span>
+        </div>
+        <div class="fn-body open">
+          <p>Fits OLS regression via statsmodels. Returns model summary (R², adjusted R², F-test),
+          coefficient table with CIs, standardised betas, and regression ANOVA table.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>dep_var</td><td>str</td><td>Numeric dependent variable.</td></tr>
+            <tr><td>predictors</td><td>list[str]</td><td>List of predictor column names.</td></tr>
+            <tr><td>conf_level</td><td>float</td><td>Confidence level for coefficient CIs (default 0.95).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code>. Extra tables: coefficients, standardised betas, ANOVA. <code>result.raw</code> is the fitted <code>statsmodels.OLS</code> model.</div>
+          <div class="code-panel" style="margin-top:.9rem;">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span style="margin-left:.4rem;">Example</span></div>
+            <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_mtcars, easy_regression, easy_regression_diagnostics
+df = load_mtcars()
+result = easy_regression(df, dep_var=<span class="hljs-string">"mpg"</span>, predictors=[<span class="hljs-string">"wt"</span>, <span class="hljs-string">"hp"</span>])
+result.show()
+easy_regression_diagnostics(result.raw)</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_logistic_regression">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_logistic_regression(data, dep_var, predictors, conf_level=0.95, digits=4)</span>
+          <span class="fn-short">Binary logistic regression with odds ratios</span>
+        </div>
+        <div class="fn-body">
+          <p>Fits a binary logistic regression. Automatically encodes two-level categorical outcomes.
+          Reports LR chi-square, McFadden R², OR table with CIs, and a full classification table.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>dep_var</td><td>str</td><td>Binary outcome (0/1 or two-level categorical).</td></tr>
+            <tr><td>predictors</td><td>list[str]</td><td>Predictor column names.</td></tr>
+            <tr><td>conf_level</td><td>float</td><td>Confidence level for OR CIs (default 0.95).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code>. Extra tables: OR table, classification table. <code>result.raw</code> is the fitted <code>statsmodels.Logit</code> model.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Correlation ──────────────────────────────────────────────── -->
+    <div class="fn-group" id="correlation">
+      <div class="fn-group-title">Correlation</div>
+
+      <div class="fn-card" id="easy_correlation">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_correlation(data, vars=None, method="pearson", conf_level=0.95, digits=4)</span>
+          <span class="fn-short">Pearson / Spearman / Kendall correlation matrix</span>
+        </div>
+        <div class="fn-body open">
+          <p>Computes pairwise correlations with p-values and (for Pearson) Fisher z-transformed CIs.
+          Outputs a pairwise results table, a correlation matrix, and a p-value matrix.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>data</td><td>DataFrame</td><td>Input data.</td></tr>
+            <tr><td>vars</td><td>list[str] | None</td><td>Columns to correlate. Defaults to all numeric.</td></tr>
+            <tr><td>method</td><td>str</td><td><code>"pearson"</code> | <code>"spearman"</code> | <code>"kendall"</code></td></tr>
+            <tr><td>conf_level</td><td>float</td><td>Confidence level for Fisher-z CIs (Pearson only).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>EasyStatResult</code>. Extra tables: correlation matrix, p-value matrix. <code>result.raw</code> is the full correlation DataFrame.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Visualisation ────────────────────────────────────────────── -->
+    <div class="fn-group" id="visualisation">
+      <div class="fn-group-title">Visualisation</div>
+
+      <div class="fn-card" id="easy_histogram">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_histogram(data, var, group=None, bins="auto", kde=True, title=None, save_as=None)</span>
+          <span class="fn-short">Histogram with optional KDE overlay</span>
+        </div>
+        <div class="fn-body">
+          <table class="param-table">
+            <tr><td>group</td><td>str | None</td><td>Overlay histograms by group.</td></tr>
+            <tr><td>bins</td><td>int | "auto"</td><td>Number of bins or auto selection.</td></tr>
+            <tr><td>kde</td><td>bool</td><td>Overlay kernel density estimate (default True).</td></tr>
+            <tr><td>save_as</td><td>str | None</td><td>File path to save figure (e.g. "plot.png").</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_boxplot">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_boxplot(data, var, group=None, notch=False, show_points=True, title=None, save_as=None)</span>
+          <span class="fn-short">Box-and-whisker with optional jitter</span>
+        </div>
+        <div class="fn-body">
+          <table class="param-table">
+            <tr><td>show_points</td><td>bool</td><td>Overlay jittered individual data points (default True).</td></tr>
+            <tr><td>notch</td><td>bool</td><td>Display notched CI around the median (default False).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_scatter">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_scatter(data, x, y, group=None, regression_line=True, title=None, save_as=None)</span>
+          <span class="fn-short">Scatter plot with OLS line</span>
+        </div>
+        <div class="fn-body">
+          <table class="param-table">
+            <tr><td>regression_line</td><td>bool</td><td>Overlay OLS line (per group if grouped, default True).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_barplot">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_barplot(data, var, group, error_bars="se", title=None, save_as=None)</span>
+          <span class="fn-short">Group means with error bars</span>
+        </div>
+        <div class="fn-body">
+          <table class="param-table">
+            <tr><td>error_bars</td><td>str</td><td><code>"se"</code> standard error | <code>"sd"</code> standard deviation | <code>"95ci"</code></td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_qqplot">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_qqplot(data, var, title=None, save_as=None)</span>
+          <span class="fn-short">Normal Q-Q probability plot</span>
+        </div>
+        <div class="fn-body">
+          <p>Plots sample quantiles against theoretical normal quantiles with a reference line.
+          Useful for checking normality assumption.</p>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_density">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_density(data, vars, title=None, save_as=None)</span>
+          <span class="fn-short">Kernel density plot, multi-variable</span>
+        </div>
+        <div class="fn-body">
+          <table class="param-table">
+            <tr><td>vars</td><td>str | list[str]</td><td>One or more column names to overlay on the same axes.</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_correlation_heatmap">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_correlation_heatmap(data, vars=None, method="pearson", title=None, save_as=None)</span>
+          <span class="fn-short">Annotated correlation matrix heatmap</span>
+        </div>
+        <div class="fn-body">
+          <p>Renders a colour-coded correlation matrix with annotated r values and a diverging RdBu colormap.</p>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_regression_diagnostics">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_regression_diagnostics(model, title=None, save_as=None)</span>
+          <span class="fn-short">4-panel residual diagnostics</span>
+        </div>
+        <div class="fn-body">
+          <p>Produces the classic 4-panel diagnostic plot: Residuals vs Fitted, Normal Q-Q, Scale-Location, and Cook's Distance.</p>
+          <table class="param-table">
+            <tr><td>model</td><td>OLS result</td><td>Fitted <code>statsmodels.OLS</code> result (from <code>result.raw</code>).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_odds_ratio_plot">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_odds_ratio_plot(model, conf_level=0.95, title=None, save_as=None)</span>
+          <span class="fn-short">Forest plot of logistic regression odds ratios</span>
+        </div>
+        <div class="fn-body">
+          <table class="param-table">
+            <tr><td>model</td><td>Logit result</td><td>Fitted <code>statsmodels.Logit</code> result (from <code>result.raw</code>).</td></tr>
+          </table>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="easy_autoplot">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">easy_autoplot(data, x, y=None, group=None, save_as=None)</span>
+          <span class="fn-short">Smart dispatch to the best plot type</span>
+        </div>
+        <div class="fn-body">
+          <p>Automatically selects the most appropriate chart based on column types:</p>
+          <ul style="font-size:.88rem;margin:.5rem 0 .5rem 1.2rem;line-height:1.8;">
+            <li>Numeric <code>x</code>, no <code>y</code> &rarr; histogram</li>
+            <li>Numeric <code>x</code> + numeric <code>y</code> &rarr; scatter</li>
+            <li>Categorical <code>x</code> + numeric <code>y</code> &rarr; boxplot</li>
+            <li>Categorical <code>x</code>, no <code>y</code> &rarr; frequency bar chart</li>
+          </ul>
+          <div class="returns-box"><strong>Returns</strong> &mdash; <code>matplotlib.figure.Figure</code></div>
+        </div>
+      </div>
+
+      <div class="fn-card" id="theme_easystat">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">theme_easystat()</span>
+          <span class="fn-short">Apply consistent EasyStat theme globally</span>
+        </div>
+        <div class="fn-body">
+          <p>Sets matplotlib <code>rcParams</code> globally: clean white background, no top/right spines, subtle grid, sans-serif font. Call once at the start of a script.</p>
+          <div class="code-panel" style="margin-top:.8rem;">
+            <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> theme_easystat
+theme_easystat()  <span class="hljs-comment"># call once; affects all subsequent plots</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Export ───────────────────────────────────────────────────── -->
+    <div class="fn-group" id="export">
+      <div class="fn-group-title">Export</div>
+      <div class="fn-card" id="export_to_word">
+        <div class="fn-card-header" onclick="toggle(this)">
+          <span class="fn-name">export_to_word(result, filename="easystat_results.docx")</span>
+          <span class="fn-short">Write any EasyStatResult to a Word document</span>
+        </div>
+        <div class="fn-body open">
+          <p>Generates a <code>.docx</code> file containing the title, subtitle, primary table (with blue header row),
+          any extra tables, and an italic narrative paragraph.</p>
+          <table class="param-table" style="margin-top:.8rem;">
+            <tr><td>result</td><td>EasyStatResult</td><td>Any object returned by an easystat function.</td></tr>
+            <tr><td>filename</td><td>str</td><td>Output path (default <code>"easystat_results.docx"</code>).</td></tr>
+          </table>
+          <div class="callout tip">
+            You can also call <code>result.export_to_word("file.docx")</code> directly on any result object.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- end ref-layout -->
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="reference.html">Reference</a>
+    <a href="examples.html">Examples</a>
+    <a href="datasets.html">Datasets</a>
+    <a href="https://pypi.org/project/easystat/" target="_blank">PyPI</a>
+    <a href="https://github.com/maheshdivakaran/easystat" target="_blank">GitHub</a>
+  </div>
+  <p>&copy; 2026 Mahesh Divakaran &mdash; MIT License</p>
+</footer>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle("open");
+}
+</script>
+</body>
+</html>

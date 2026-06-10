@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+easystat/__init__.py
+easystat/_core.py
+easystat/_formatting.py
+easystat/correlation.py
+easystat/datasets.py
+easystat/descriptive.py
+easystat/export.py
+easystat/inferential.py
+easystat/regression.py
+easystat/visualization.py
+easystat.egg-info/PKG-INFO
+easystat.egg-info/SOURCES.txt
+easystat.egg-info/dependency_links.txt
+easystat.egg-info/requires.txt
+easystat.egg-info/top_level.txt
