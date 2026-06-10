@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "easystat"
 version = "1.0.0"
 description = "Automated Statistical Analysis & Narrative Reporting — Python port of EasyStat"
+readme = "README.md"
 authors = [
     {name = "Mahesh Divakaran", email = "imaheshdivakaran@gmail.com"},
 ]
@@ -30,6 +31,11 @@ dependencies = [
     "tabulate>=0.9",
     "python-docx>=0.8",
 ]
+
+[project.urls]
+"Homepage" = "https://maheshdivakaran.github.io/easystat/"
+"Source" = "https://github.com/maheshdivakaran/easystat"
+"Bug Tracker" = "https://github.com/maheshdivakaran/easystat/issues"
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ipython"]
