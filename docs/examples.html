@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examples — easystat</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);
+                 color:#fff; padding:3rem 2rem; text-align:center; }
+    .page-hero h1 { font-size:2.2rem; font-weight:800; margin-bottom:.5rem; }
+    .page-hero p  { opacity:.85; font-size:1rem; max-width:580px; margin:0 auto; }
+    .ex-container { max-width:900px; margin:0 auto; padding:2.5rem 1.5rem; }
+    .ex-section   { margin-bottom:3.5rem; }
+    .ex-section h2 { font-size:1.5rem; font-weight:700; color:var(--blue);
+                     border-left:4px solid var(--blue); padding-left:.75rem; margin-bottom:.5rem; }
+    .ex-section .ex-sub { color:var(--muted); margin-bottom:1.2rem; font-size:.93rem; }
+    .ex-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; align-items:start; }
+    @media (max-width:700px) { .ex-grid { grid-template-columns:1fr; } }
+    .note { font-size:.82rem; color:var(--muted); margin-top:.4rem; font-style:italic; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="index.html">easy<span>stat</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="reference.html">Reference</a></li>
+    <li><a href="examples.html" class="active">Examples</a></li>
+    <li><a href="datasets.html">Datasets</a></li>
+  </ul>
+  <div class="badge">
+    <a href="https://pypi.org/project/easystat/" target="_blank">PyPI v1.0.0</a>
+    <a href="https://github.com/itsmdivakaran/easystat_py" target="_blank">GitHub</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Examples</h1>
+  <p>Copy-and-paste walkthroughs for every major statistical workflow.</p>
+</div>
+
+<div class="ex-container">
+
+  <div class="ex-section" id="descriptive">
+    <h2>Descriptive Statistics</h2>
+    <p class="ex-sub">Explore the distribution of numeric variables in a single call, including normality testing and outlier detection.</p>
+    <div class="ex-grid">
+      <div class="code-panel">
+        <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span style="margin-left:.4rem;">Python</span></div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_iris, easy_describe
+
+df = load_iris()
+easy_describe(
+    df,
+    vars=[<span class="hljs-string">"sepal_length"</span>, <span class="hljs-string">"petal_length"</span>]
+).show()</code></pre>
+      </div>
+      <div class="output-panel">
+        <div class="code-header"><span style="margin-left:.2rem;">Output</span></div>
+        <pre><code><span class="out-rule">---- Descriptive Statistics ----</span>
+<span class="out-muted"> Statistic      sepal_length  petal_length</span>
+ n              150           150
+ Missing        0             0
+ Mean           5.8433        3.7587
+ SD             0.8281        1.7653
+ Median         5.8000        4.3500
+ Shapiro-Wilk p 0.0102      &lt; 0.0001
+ Normality      Non-normal    Non-normal
+ Outliers (IQR) 0             0
+<span class="out-narr"> Normality: sepal_length
+ (W=0.9848, p=0.0102) and
+ petal_length deviate.</span></code></pre>
+      </div>
+    </div>
+    <div class="code-panel" style="margin-top:1rem;">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span style="margin-left:.4rem;">Group summary</span></div>
+      <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> easy_group_summary
+easy_group_summary(df, var=<span class="hljs-string">"petal_length"</span>, group=<span class="hljs-string">"species"</span>).show()</code></pre>
+    </div>
+  </div>
+
+  <div class="ex-section" id="ttest">
+    <h2>t-Tests</h2>
+    <p class="ex-sub">Three variants: independent (Welch's), paired, and one-sample. All return Cohen's d and CI.</p>
+    <div class="code-panel">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+      <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_blood_pressure, easy_ttest
+
+df = load_blood_pressure()
+
+<span class="hljs-comment"># Independent (Welch's)</span>
+easy_ttest(df, x=<span class="hljs-string">"bp_post"</span>, group=<span class="hljs-string">"group"</span>).show()
+
+<span class="hljs-comment"># Paired -- before vs after</span>
+easy_ttest(df, x=[<span class="hljs-string">"bp_pre"</span>, <span class="hljs-string">"bp_post"</span>], paired=<span class="hljs-built_in">True</span>).show()
+
+<span class="hljs-comment"># One-sample vs mu=120</span>
+easy_ttest(df, x=<span class="hljs-string">"bp_post"</span>, mu=<span class="hljs-number">120.0</span>).show()</code></pre>
+    </div>
+    <div class="callout tip" style="margin-top:1rem;">Access the raw scipy result via <code>result.raw</code>. Export with <code>result.export_to_word("ttest.docx")</code>.</div>
+  </div>
+
+  <div class="ex-section" id="anova">
+    <h2>ANOVA</h2>
+    <p class="ex-sub">One-way ANOVA with eta-squared and automatic Tukey HSD post-hoc when k &gt; 2.</p>
+    <div class="ex-grid">
+      <div class="code-panel">
+        <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_iris, easy_anova
+
+df = load_iris()
+result = easy_anova(
+    df,
+    dep_var=<span class="hljs-string">"petal_length"</span>,
+    factor=<span class="hljs-string">"species"</span>
+)
+result.show()
+<span class="hljs-keyword">print</span>(result.extra_tables[<span class="hljs-string">"Tukey HSD"</span>])</code></pre>
+      </div>
+      <div class="output-panel">
+        <div class="code-header"><span style="margin-left:.2rem;">Output</span></div>
+        <pre><code><span class="out-rule">---- One-way ANOVA ----</span>
+<span class="out-muted"> Statistic      Value</span>
+ F-statistic    1180.1612
+ df (between)   2
+ df (within)    147
+ p-value        <span class="out-val">&lt; 0.0001</span>
+ Significance   <span class="out-sig">***</span>
+ Eta-squared    0.9414
+ Effect Size    large
+
+<span class="out-narr"> F(2, 147)=1180.16,
+ p&lt;0.0001, Eta-sq=0.94,
+ large effect.</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-section" id="nonparam">
+    <h2>Non-parametric Tests</h2>
+    <p class="ex-sub">Use when normality is violated. easystat mirrors every parametric test with its non-parametric equivalent.</p>
+    <div class="code-panel">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+      <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> (load_blood_pressure, load_clinical_trial,
+                        easy_wilcox, easy_kruskal)
+
+df = load_blood_pressure()
+<span class="hljs-comment"># Mann-Whitney U</span>
+easy_wilcox(df, x=<span class="hljs-string">"bp_post"</span>, group=<span class="hljs-string">"group"</span>).show()
+<span class="hljs-comment"># Wilcoxon signed-rank (paired)</span>
+easy_wilcox(df, x=[<span class="hljs-string">"bp_pre"</span>, <span class="hljs-string">"bp_post"</span>], paired=<span class="hljs-built_in">True</span>).show()
+
+<span class="hljs-comment"># Kruskal-Wallis + Bonferroni</span>
+df2 = load_clinical_trial()
+easy_kruskal(df2, dep_var=<span class="hljs-string">"pain_score"</span>, factor=<span class="hljs-string">"dose"</span>).show()</code></pre>
+    </div>
+  </div>
+
+  <div class="ex-section" id="chisq">
+    <h2>Chi-square Test</h2>
+    <p class="ex-sub">Test independence between two categorical variables. Returns Cramer's V and the observed frequency table.</p>
+    <div class="ex-grid">
+      <div class="code-panel">
+        <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_titanic, easy_chisq
+
+df = load_titanic()
+result = easy_chisq(df, x=<span class="hljs-string">"sex"</span>, y=<span class="hljs-string">"survived"</span>)
+result.show()
+<span class="hljs-keyword">print</span>(result.extra_tables[<span class="hljs-string">"Observed Frequencies"</span>])</code></pre>
+      </div>
+      <div class="output-panel">
+        <div class="code-header"><span style="margin-left:.2rem;">Output</span></div>
+        <pre><code><span class="out-rule">---- Chi-Square Test ----</span>
+<span class="out-muted"> Statistic      Value</span>
+ Chi-sq         28.4512
+ df             1
+ p-value        <span class="out-val">&lt; 0.0001</span>
+ Significance   <span class="out-sig">***</span>
+ Cramer's V     0.3773
+ Effect Size    moderate
+
+<span class="out-narr"> chi-sq(1)=28.45,
+ p&lt;0.0001, V=0.38,
+ moderate association.</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-section" id="correlation">
+    <h2>Correlation</h2>
+    <p class="ex-sub">Pairwise correlations with significance testing, Fisher-z CIs (Pearson), and a heatmap.</p>
+    <div class="code-panel">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+      <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_iris, easy_correlation, easy_correlation_heatmap
+
+df   = load_iris()
+VARS = [<span class="hljs-string">"sepal_length"</span>, <span class="hljs-string">"sepal_width"</span>, <span class="hljs-string">"petal_length"</span>, <span class="hljs-string">"petal_width"</span>]
+
+result = easy_correlation(df, vars=VARS)
+result.show()
+<span class="hljs-keyword">print</span>(result.extra_tables[<span class="hljs-string">"Correlation Matrix"</span>])
+
+fig = easy_correlation_heatmap(df, vars=VARS)
+fig.savefig(<span class="hljs-string">"iris_correlations.png"</span>, dpi=<span class="hljs-number">150</span>)
+
+<span class="hljs-comment"># Spearman</span>
+easy_correlation(df, vars=VARS, method=<span class="hljs-string">"spearman"</span>).show()</code></pre>
+    </div>
+  </div>
+
+  <div class="ex-section" id="regression">
+    <h2>Linear Regression</h2>
+    <p class="ex-sub">OLS with R-squared, ANOVA table, standardised betas, and 4-panel diagnostics.</p>
+    <div class="ex-grid">
+      <div class="code-panel">
+        <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> (load_mtcars,
+    easy_regression,
+    easy_regression_diagnostics)
+
+df = load_mtcars()
+result = easy_regression(
+    df, dep_var=<span class="hljs-string">"mpg"</span>,
+    predictors=[<span class="hljs-string">"wt"</span>, <span class="hljs-string">"hp"</span>, <span class="hljs-string">"disp"</span>]
+)
+result.show()
+<span class="hljs-keyword">print</span>(result.extra_tables[<span class="hljs-string">"Standardised Coefficients"</span>])
+easy_regression_diagnostics(result.raw)</code></pre>
+      </div>
+      <div class="output-panel">
+        <div class="code-header"><span style="margin-left:.2rem;">Summary</span></div>
+        <pre><code><span class="out-rule">---- Linear Regression ----</span>
+<span class="out-muted"> Statistic      Value</span>
+ R-squared      0.8268
+ Adj. R-squared 0.8083
+ F-statistic    44.5653
+ F p-value      <span class="out-val">&lt; 0.0001</span>
+ RMSE           2.7592
+ AIC            163.7095
+
+<span class="out-narr"> Model explained 82.68%
+ of variance in mpg
+ (F(3,28)=44.57,p&lt;0.0001).</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-section" id="logistic">
+    <h2>Logistic Regression</h2>
+    <p class="ex-sub">Binary outcome — odds ratios, McFadden R-squared, and a classification performance table.</p>
+    <div class="ex-grid">
+      <div class="code-panel">
+        <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> (load_diabetes,
+    easy_logistic_regression,
+    easy_odds_ratio_plot)
+
+df = load_diabetes()
+result = easy_logistic_regression(
+    df, dep_var=<span class="hljs-string">"outcome"</span>,
+    predictors=[<span class="hljs-string">"glucose"</span>, <span class="hljs-string">"bmi"</span>, <span class="hljs-string">"age"</span>]
+)
+result.show()
+easy_odds_ratio_plot(result.raw)
+<span class="hljs-keyword">print</span>(result.extra_tables[<span class="hljs-string">"Classification Table"</span>])</code></pre>
+      </div>
+      <div class="output-panel">
+        <div class="code-header"><span style="margin-left:.2rem;">Classification</span></div>
+        <pre><code><span class="out-rule">---- Classification Table ----</span>
+<span class="out-muted"> Metric        Value</span>
+ Accuracy      0.7950
+ Sensitivity   0.7273
+ Specificity   0.8387
+ PPV           0.7619
+ NPV           0.8108</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-section" id="visualisation">
+    <h2>Visualisation</h2>
+    <p class="ex-sub">All plot functions return a <code>matplotlib.figure.Figure</code>. Use <code>save_as</code> to write to disk.</p>
+    <div class="code-panel">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+      <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> (load_iris, load_clinical_trial,
+    theme_easystat, easy_histogram, easy_boxplot,
+    easy_scatter, easy_barplot, easy_qqplot, easy_density)
+
+theme_easystat()  <span class="hljs-comment"># set once -- affects all plots</span>
+
+df  = load_iris()
+df2 = load_clinical_trial()
+
+easy_histogram(df, var=<span class="hljs-string">"petal_length"</span>, group=<span class="hljs-string">"species"</span>)
+easy_boxplot(df, var=<span class="hljs-string">"sepal_length"</span>, group=<span class="hljs-string">"species"</span>)
+easy_scatter(df, x=<span class="hljs-string">"petal_length"</span>, y=<span class="hljs-string">"petal_width"</span>, group=<span class="hljs-string">"species"</span>)
+easy_barplot(df2, var=<span class="hljs-string">"pain_score"</span>, group=<span class="hljs-string">"dose"</span>, error_bars=<span class="hljs-string">"95ci"</span>)
+easy_qqplot(df, var=<span class="hljs-string">"sepal_length"</span>)
+easy_density(df, vars=[<span class="hljs-string">"sepal_length"</span>, <span class="hljs-string">"sepal_width"</span>])
+
+<span class="hljs-comment"># Save a figure</span>
+fig = easy_boxplot(df, var=<span class="hljs-string">"sepal_length"</span>, group=<span class="hljs-string">"species"</span>,
+                   save_as=<span class="hljs-string">"boxplot.png"</span>)</code></pre>
+    </div>
+  </div>
+
+  <div class="ex-section" id="export">
+    <h2>Word Export</h2>
+    <p class="ex-sub">Any <code>EasyStatResult</code> can be written to a styled <code>.docx</code> in one line.</p>
+    <div class="code-panel">
+      <div class="code-header"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+      <pre><code><span class="hljs-keyword">from</span> easystat <span class="hljs-keyword">import</span> load_iris, easy_ttest, export_to_word
+
+df = load_iris()
+result = easy_ttest(df, x=<span class="hljs-string">"sepal_length"</span>, group=<span class="hljs-string">"species"</span>)
+
+<span class="hljs-comment"># Method 1: via result object</span>
+result.export_to_word(<span class="hljs-string">"ttest_result.docx"</span>)
+
+<span class="hljs-comment"># Method 2: top-level function</span>
+export_to_word(result, <span class="hljs-string">"ttest_result.docx"</span>)</code></pre>
+    </div>
+    <p class="note">The Word document contains: title heading (blue), result table, any extra tables, and the plain-language narrative in italics.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="reference.html">Reference</a>
+    <a href="examples.html">Examples</a>
+    <a href="datasets.html">Datasets</a>
+    <a href="https://pypi.org/project/easystat/" target="_blank">PyPI</a>
+    <a href="https://github.com/itsmdivakaran/easystat_py" target="_blank">GitHub</a>
+  </div>
+  <p>&copy; 2026 Mahesh Divakaran &mdash; MIT License</p>
+</footer>
+
+</body>
+</html>

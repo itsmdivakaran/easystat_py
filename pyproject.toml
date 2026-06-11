@@ -33,9 +33,9 @@ dependencies = [
 ]
 
 [project.urls]
-"Homepage" = "https://maheshdivakaran.github.io/easystat/"
-"Source" = "https://github.com/maheshdivakaran/easystat"
-"Bug Tracker" = "https://github.com/maheshdivakaran/easystat/issues"
+"Homepage" = "https://itsmdivakaran.github.io/easystat_py/"
+"Source" = "https://github.com/itsmdivakaran/easystat_py"
+"Bug Tracker" = "https://github.com/itsmdivakaran/easystat_py/issues"
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ipython"]
